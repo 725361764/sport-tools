@@ -1,11 +1,11 @@
 # -*- coding: utf8 -*-
-"""sport-tools · Zepp Life 多账号独立定时刷步
+"""sport-tools · Zepp Life 多账号按点刷步
 
 核心规则：
-1. 每个账号独立的固定步数（STEP），互不影响
-2. 每个账号独立的运行时间（TIME，北京时间），到点只跑该账号
+1. 每个账号固定步数（STEP），不再随机，互不影响
+2. 每个账号按自己的 TIME 触发（cron 表由 sync_cron.py 按 TIME 生成，不做轮询）
 3. 每个账号独立登录 / 独立提交 / 独立异常捕获
-4. 每 10 分钟巡检一次，状态落盘去重，同一时间点只执行一次
+4. 状态落盘去重，同一天同一时间点只执行一次
 """
 import argparse
 import base64
@@ -65,7 +65,7 @@ def to_bool(value) -> bool:
 # ---------------- 账号解析 ----------------
 
 class Account:
-    """单个账号：独立固定步数 + 独立运行时间"""
+    """单个账号：固定步数 + 自己的运行时间"""
 
     def __init__(self, user, pwd, step_min, step_max, times, name):
         self.user = str(user).strip()
@@ -88,20 +88,17 @@ class Account:
 
 
 def parse_step(value, cfg):
+    """每个账号固定步数：只接受单个整数，不支持区间/随机"""
     if value is None or str(value).strip() == "":
         low = int(cfg.get("MIN_STEP", 18000) or 18000)
         high = int(cfg.get("MAX_STEP", 25000) or 25000)
-        return min(low, high), max(low, high)
-    if isinstance(value, (int, float)):
-        return int(value), int(value)
+        if low != high:
+            raise ValueError("未填 STEP 且 MIN_STEP/MAX_STEP 不一致：sport-tools 要求每个账号写死固定步数")
+        return low, low
     text = str(value).strip().replace("～", "-").replace("~", "-").replace("－", "-")
-    if text.isdigit():
-        return int(text), int(text)
-    match = re.match(r"^(\d+)\s*-\s*(\d+)$", text)
-    if not match:
-        raise ValueError("步数格式错误：%s（应为 20000 或 18000-20000）" % value)
-    low, high = int(match.group(1)), int(match.group(2))
-    return (low, high) if low <= high else (high, low)
+    if not text.isdigit():
+        raise ValueError("STEP 必须是单个固定步数（例如 20000），不支持区间/随机：%s" % value)
+    return int(text), int(text)
 
 
 def parse_times(value, default="08:00"):
@@ -228,11 +225,10 @@ def hhmm_to_min(hhmm: str) -> int:
 
 
 def in_window(hhmm: str, now: datetime, window: int) -> bool:
-    """当前时间是否落在 HH:MM 的 ±window 分钟窗口内（容忍 GitHub 定时延迟）"""
+    """只认「到点之后 window 分钟内」：cron 只会延迟不会提前，
+    这样前一个账号的触发被延迟时，不会把后面的账号提前带跑"""
     diff = (now.hour * 60 + now.minute - hhmm_to_min(hhmm)) % 1440
-    if diff > 720:
-        diff = 1440 - diff
-    return diff <= window
+    return 0 <= diff <= window
 
 
 def get_today_steps(app_token, userid):
@@ -400,7 +396,7 @@ def load_config():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="sport-tools 多账号独立定时刷步")
+    parser = argparse.ArgumentParser(description="sport-tools 多账号按点刷步")
     parser.add_argument("--force", action="store_true", help="忽略时间与去重，立即执行")
     parser.add_argument("--only", default="", help="只执行指定账号（邮箱 / 手机号 / 备注名）")
     parser.add_argument("--dry-run", action="store_true", help="只打印到期账号，不提交")
@@ -410,7 +406,7 @@ def main():
     only = (args.only or os.environ.get("ONLY", "")).strip()
 
     cfg = load_config()
-    window = int(cfg.get("WINDOW_MINUTES", 10) or 10)
+    window = int(cfg.get("WINDOW_MINUTES", 20) or 20)
     gap = float(cfg.get("SLEEP_GAP", 5) or 0)
     retry_max = int(cfg.get("RETRY_MAX", 2) or 0)
     concurrent = to_bool(cfg.get("USE_CONCURRENT", "False"))
@@ -424,7 +420,7 @@ def main():
     if not accounts:
         print("❌ 没有可用账号，退出")
         return 1
-    print("[%s] 已加载 %d 个账号（北京时间），窗口 %d 分钟" % (fmt_now(), len(accounts), window))
+    print("[%s] 已加载 %d 个账号（北京时间），到点后 %d 分钟内执行" % (fmt_now(), len(accounts), window))
 
     state = load_state()
     now = now_bj()
