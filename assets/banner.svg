@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="sport-tools banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="0.6" stop-color="#0f1731"/>
+      <stop offset="1" stop-color="#141d3d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="chart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+  <circle cx="1210" cy="40" r="110" fill="#38bdf8" opacity="0.08"/>
+  <circle cx="1270" cy="300" r="140" fill="#818cf8" opacity="0.10"/>
+  <circle cx="40" cy="350" r="95" fill="#f472b6" opacity="0.07"/>
+
+  <g opacity="0.35">
+    <line x1="0" y1="80" x2="1280" y2="80" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    <line x1="0" y1="200" x2="1280" y2="200" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  </g>
+
+  <text x="700" y="112" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="15" fill="#94a3b8">GitHub Actions · 按账号时间点触发</text>
+
+  <text x="700" y="58" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="24" font-weight="600" fill="url(#accent)">sport-tools</text>
+
+  <text x="72" y="132" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="58" font-weight="700" fill="#f8fafc">自动刷步工作流</text>
+
+  <text x="74" y="176" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="20" fill="#a5b4d4">每个账号 · 独立固定步数 · 独立触发时间 · 互不影响</text>
+
+  <g>
+    <rect x="72" y="206" width="132" height="38" rx="19" fill="url(#chip)" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="138" y="231" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="15" fill="#bae6fd">固定步数</text>
+
+    <rect x="216" y="206" width="132" height="38" rx="19" fill="url(#chip)" stroke="#818cf8" stroke-opacity="0.45"/>
+    <text x="282" y="231" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="15" fill="#c7d2fe">按点触发</text>
+
+    <rect x="360" y="206" width="132" height="38" rx="19" fill="url(#chip)" stroke="#f472b6" stroke-opacity="0.45"/>
+    <text x="426" y="231" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="15" fill="#fbcfe8">账号隔离</text>
+
+    <rect x="504" y="206" width="132" height="38" rx="19" fill="url(#chip)" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="570" y="231" text-anchor="middle" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="15" fill="#a7f3d0">状态去重</text>
+  </g>
+
+  <text x="72" y="282" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#64748b">Zepp Life · Python 3.10 · 单 Secret 即可运行</text>
+
+  <path d="M760 236 L820 214 L846 226 L906 168 L932 186 L992 140 L1018 158 L1078 112 L1120 96"
+        fill="none" stroke="url(#chart)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.95"/>
+  <g fill="#38bdf8">
+    <circle cx="760" cy="236" r="5"/>
+    <circle cx="906" cy="168" r="5"/>
+    <circle cx="1078" cy="112" r="5"/>
+  </g>
+  <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="12" fill="#93c5fd">
+    <text x="742" y="264">08:30</text>
+    <text x="888" y="196">12:00</text>
+    <text x="1060" y="140">21:15</text>
+  </g>
+</svg>
