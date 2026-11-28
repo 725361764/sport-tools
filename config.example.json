@@ -11,11 +11,11 @@
       "USER": "13800000000",
       "PWD": "your_password2",
       "STEP": 18000,
-      "TIME": "12:00,20:30",
+      "TIME": "12:00",
       "NAME": "手环7"
     }
   ],
-  "WINDOW_MINUTES": 10,
+  "WINDOW_MINUTES": 20,
   "SLEEP_GAP": 5,
   "RETRY_MAX": 2,
   "USE_CONCURRENT": "False",
