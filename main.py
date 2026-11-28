@@ -208,7 +208,7 @@ def load_tokens(aes_key):
             data = file.read()
         return json.loads(decrypt_data(data, aes_key, None).decode("utf-8"))
     except Exception:
-        print("⚠️ token 缓存损坏或 AES_KEY 不匹配，忽略缓存)")
+        print("⚠️ token 缓存损坏或 AES_KEY 不匹配，忽略缓存")
         return {}
 
 
@@ -237,30 +237,7 @@ def in_window(hhmm: str, now: datetime, window: int) -> bool:
 
 def get_today_steps(app_token, userid):
     """查询今日已记录步数，用于回避服务端「只增不减」导致的无效提交"""
-    try:
-        headers = {
-            "User-Agent": "MiFit6.14.0 (M2007J1SC; Android 12; Density/2.75)",
-            "apptoken": app_token,
-            "Content-Type": "application/x-www-form-urlencoded",
-        }
-        day = today_str()
-        resp = requests.get(
-            "https://api-mifit-cn.huami.com/v1/data/band_data.json",
-            params={"userid": userid, "from_date": day, "to_date": day,
-                    "query_type": "summary", "byteLength": 8, "device_type": 0},
-            headers=headers, timeout=8,
-        )
-        data = resp.json()
-        if data.get("code") != 200 or not data.get("data"):
-            return None
-        raw = data["data"][0].get("summary") or ""
-        if not raw:
-            return None
-        summary = json.loads(base64.b64decode(raw))
-        ttl = summary.get("stp", {}).get("ttl")
-        return int(ttl) if ttl is not None else None
-    except Exception:
-        return None
+    return zeppHelper.get_today_steps(app_token, userid)
 
 
 # ---------------- 单账号执行 ----------------
