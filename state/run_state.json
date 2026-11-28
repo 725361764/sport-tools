@@ -10,5 +10,11 @@
     "attempts": 2,
     "ok": false,
     "step": 20000
+  },
+  "2026-11-28#nodata2@example.com#18:06": {
+    "at": "2026-11-28 18:06:25",
+    "attempts": 1,
+    "ok": false,
+    "step": 21000
   }
 }
