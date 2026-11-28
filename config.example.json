@@ -1,0 +1,27 @@
+{
+  "ACCOUNTS": [
+    {
+      "USER": "a@qq.com",
+      "PWD": "your_password",
+      "STEP": 20000,
+      "TIME": "08:30",
+      "NAME": "小米手环9"
+    },
+    {
+      "USER": "13800000000",
+      "PWD": "your_password2",
+      "STEP": 18000,
+      "TIME": "12:00,20:30",
+      "NAME": "手环7"
+    }
+  ],
+  "WINDOW_MINUTES": 10,
+  "SLEEP_GAP": 5,
+  "RETRY_MAX": 2,
+  "USE_CONCURRENT": "False",
+  "EMAIL_TO": "",
+  "SMTP_HOST": "smtp.qq.com",
+  "SMTP_PORT": 465,
+  "SMTP_USER": "",
+  "SMTP_PASS": ""
+}
