@@ -274,3 +274,61 @@ git add .github/workflows/sport.yml && git commit -m "chore: 同步 cron" && git
 - `attempts` 达到 `RETRY_MAX` 后不再重试（避免一直失败一直重试）
 - 只保留最近 3 天记录，自动清理
 - 想强制重跑某天：删掉对应 key 再 `Run workflow`
+
+---
+
+## 八、本地调试
+
+```bash
+pip install -r requirements.txt
+
+# 只看今天到期的账号，不提交
+CONFIG='{"ACCOUNTS":[...]}' python3 main.py --dry-run
+
+# 只跑某个账号
+CONFIG='{"ACCOUNTS":[...]}' python3 main.py --only a@qq.com --force
+
+# 按真实时间判断（不 force）
+CONFIG='{"ACCOUNTS":[...]}' python3 main.py
+
+# 重新生成 cron
+CONFIG='{"ACCOUNTS":[...]}' python3 sync_cron.py
+```
+
+`main.py` 也支持 `USER` / `PWD` 环境变量（旧写法），以及根目录 `.env`（需 `python-dotenv`）。
+
+---
+
+## 九、排错表
+
+| 症状 | 可能原因 | 处理 |
+|---|---|---|
+| `未找到 CONFIG（或 USER/PWD）` | Secret 没建 / 名字不是 `CONFIG` | 按第二节重建 |
+| `CONFIG 不是合法 JSON` | 中文引号、尾逗号、括号不配对 | 用 json 校验器核对 |
+| `登录失败 ... status: 400` | 账号密码错误 | 在 App 里确认账号能登录 |
+| `提交步数异常：401` | app_token 失效 | 重新跑一次；持续失败则账号需在 App 重新授权 |
+| `提交成功但 App 步数没变` | 今日已有更高步数（服务端只增不减） | 正常现象，次日恢复；或把 `STEP` 调到更高 |
+| `今日当前步数：X` 且跳过提交 | 目标 ≤ 当前 | 同上 |
+| 到点没触发 | cron 没同步 / Actions 延迟 | 检查 `cron-managed` 区块；`WINDOW_MINUTES` 保持 20 |
+| `当前没有到期账号，本次跳过` | 触发时间不在窗口内 | 正常空跑，不是错误 |
+| 两个账号同时跑了 | 时间间隔太近 | 拉开 ≥ 25 分钟 |
+| 运行状态没提交回仓库 | 分支保护 / 冲突重试耗尽 | 看 `保存运行状态` 步骤日志 |
+
+---
+
+## 十、安全与合规
+
+- 账号密码只放仓库 Secret 或本地 `.env`，**不要**写进代码、README、截图
+- 仓库是公开的话，Secret 仍然加密存储，但**任何有写权限的人都能改**，请只授权可信协作者
+- 步数保持合理范围，短时间内几万步的跳变容易被平台判定异常
+- 本项目仅用于个人账号数据同步与接口学习，请自行评估平台规则风险
+
+---
+
+## 十一、更新日志
+
+| 版本 | 变更 |
+|---|---|
+| v1.0 | 由 `QD-sport-pro` 拆分：账号独立固定步数、独立时间、状态去重 |
+| v1.1 | 改为按账号 `TIME` 生成 cron（去掉 10 分钟轮询）；`STEP` 收紧为固定值；时间匹配只认「到点后」；去掉 PAT 依赖，只保留 `CONFIG` 一个 Secret |
+| v1.2 | 文档重构：仓库介绍页 + 本使用手册 + SVG 横幅 |
