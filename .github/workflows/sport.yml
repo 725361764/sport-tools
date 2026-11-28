@@ -3,7 +3,7 @@ name: 运动助手-按账号时间刷步
 on:
   schedule:
     # >>> cron-managed
-    - cron: '30 0 * * *'  # 北京时间 08:30（占位，改完 CONFIG 跑一次「同步账号定时时间表」）
+    - cron: '30 0 * * *'  # 北京时间 08:30
     # <<< cron-managed
   workflow_dispatch:
     inputs:
@@ -31,8 +31,6 @@ jobs:
     steps:
       - name: 拉取代码
         uses: actions/checkout@v5
-        with:
-          token: ${{ secrets.PAT }}
 
       - name: 初始化 Python
         uses: actions/setup-python@v6
